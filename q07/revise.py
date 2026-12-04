@@ -6,14 +6,50 @@ import sys
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
-from deck import Box, add_visual, canvas_for, digest, load_presentation
-from deck import read_json, render_deck, required_text, shape_box, write_json
+from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE
+from pptx.util import Pt
+
+from deck import Box, EMU, add_visual, canvas_for, digest, load_presentation
+from deck import fit_text, props_for_fallback, read_json, render_deck, required_text
+from deck import resolved_properties, shape_box, theme_for, write_json
 
 
 def verify_original_text(shape, edit):
     expected = edit["before"]
     if not isinstance(expected, str) or shape.text != expected:
         raise ValueError(f"{shape.name!r} text has changed from the declared starting value")
+
+
+def replacement_size(slide, shape, lines):
+    """Measure the changed box using its inherited theme and local font overrides."""
+    style = props_for_fallback(20)
+    if shape.is_placeholder:
+        index = shape.placeholder_format.idx
+        original = next((item for item in slide.slide_layout.placeholders
+                         if item.placeholder_format.idx == index), shape)
+        style = resolved_properties(slide.slide_layout, original)
+    paragraph = shape.text_frame.paragraphs[0]
+    font = paragraph.runs[0].font if paragraph.runs else paragraph.font
+    if font.size is not None:
+        style['nominal_size_pt'] = font.size.pt
+    if font.name:
+        style['latin'] = font.name
+    frame = shape.text_frame
+    style['margins_pt'] = [frame.margin_left.pt, frame.margin_top.pt,
+                           frame.margin_right.pt, frame.margin_bottom.pt]
+    title = shape == slide.shapes.title
+    indents = shape.element.xpath('./p:txBody/a:p/a:pPr[@marL]')
+    if not indents:
+        group = 'titleStyle' if title else 'bodyStyle'
+        indents = slide.slide_layout.slide_master.element.xpath(
+            './p:txStyles/p:' + group + '/a:lvl1pPr[@marL]')
+    if indents:
+        style['margins_pt'][0] += max(0, float(indents[0].get('marL')) / EMU)
+    size, _, _ = fit_text(lines, shape_box(shape), style,
+                          theme_for(slide.slide_layout.slide_master), title)
+    if size is None:
+        raise ValueError(f"{shape.name!r}: revised text needs a larger box or shorter wording to remain readable")
+    return size
 
 
 def apply_edit(slide, plan, base, canvas, evidence):
@@ -52,9 +88,14 @@ def apply_edit(slide, plan, base, canvas, evidence):
             if overlaps:
                 raise ValueError(f"Slide {page}: new text box overlaps {', '.join(overlaps)}")
             shape.left, shape.top, shape.width, shape.height = replacement_box.pptx_args()
+        lines = plan['after'].splitlines()
+        size = replacement_size(slide, shape, lines) if plan.get('fit_text', 'box_pt' in plan) else None
         frame.clear()
         frame.word_wrap = True
-        for index, line in enumerate(plan["after"].splitlines()):
+        if size is not None:
+            frame.auto_size = MSO_AUTO_SIZE.NONE
+            frame.vertical_anchor = MSO_ANCHOR.TOP
+        for index, line in enumerate(lines):
             paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
             if original_properties is not None and paragraph._p.pPr is None:
                 paragraph._p.insert(0, deepcopy(original_properties))
@@ -62,8 +103,14 @@ def apply_edit(slide, plan, base, canvas, evidence):
             if original_run is not None:
                 run._r.insert(0, deepcopy(original_run))
             run.text = line
+            if size is not None:
+                run.font.size = Pt(size)
+                paragraph.font.size = Pt(size)
+                paragraph.space_before = Pt(0)
+                paragraph.space_after = Pt(size * 0.2 if index < len(lines) - 1 else 0)
+                paragraph.line_spacing = Pt(size * 1.26)
         return dict(summary, shape_id=plan["shape_id"], before=plan["before"], after=plan["after"],
-                    box_pt=shape_box(shape).to_list())
+                    box_pt=shape_box(shape).to_list(), fitted_font_size_pt=size)
     if kind == "add_visual":
         visual = dict(plan["visual"], evidence=evidence_id)
         if visual["type"] not in {"chart", "image", "table"}:

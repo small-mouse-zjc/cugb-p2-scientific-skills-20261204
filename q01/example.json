@@ -1,0 +1,23 @@
+{
+  "case_id": "synthetic-schematic-example",
+  "title": "Sample imaging and review",
+  "categories": [
+    {"id":"physical", "label":"Sample handling", "color":"#366477", "shape":"rounded", "source":"Example task, handling stages"},
+    {"id":"review", "label":"Image review", "color":"#76518a", "shape":"pill", "source":"Example task, review stages"}
+  ],
+  "groups": [
+    {"id":"bench", "label":"Bench work", "source":"Synthetic task paragraph 1"},
+    {"id":"analysis", "label":"Review", "source":"Synthetic task paragraph 2"}
+  ],
+  "nodes": [
+    {"id":"sample", "label":"Specimen", "group":"bench", "category":"physical", "source":"Synthetic task paragraph 1"},
+    {"id":"image", "label":"Image stack", "group":"bench", "category":"physical", "source":"Synthetic task paragraph 1"},
+    {"id":"qc", "label":"Image quality check", "group":"analysis", "category":"review", "source":"Synthetic task paragraph 2"},
+    {"id":"report", "label":"Review record", "group":"analysis", "category":"review", "source":"Synthetic task paragraph 2"}
+  ],
+  "edges": [
+    {"id":"capture", "source":"sample", "target":"image", "kind":"sequence", "label":"Capture serial images", "evidence":"Synthetic task paragraph 1"},
+    {"id":"evaluate", "source":"image", "target":"qc", "kind":"dependency", "label":"Stack is the review input", "evidence":"Synthetic task paragraph 2"},
+    {"id":"record", "source":"qc", "target":"report", "kind":"sequence", "label":"Record visual findings", "evidence":"Synthetic task paragraph 2"}
+  ]
+}

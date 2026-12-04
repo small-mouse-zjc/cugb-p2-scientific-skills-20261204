@@ -1,0 +1,24 @@
+{
+  "purpose": "report",
+  "audience": "Laboratory seminar",
+  "audience_type": "expert",
+  "objective": "Explain the boundary of the measurement",
+  "duration_seconds": 45,
+  "qa_seconds": 10,
+  "required_slides": 1,
+  "evidence": {
+    "E1": {"source": "Synthetic interface example", "locator": "Demonstration methods paragraph 1"}
+  },
+  "slides": [
+    {
+      "role": "method",
+      "title": "The measurement covers a single reference condition",
+      "body": ["Use the same reference condition for every comparison.", "Record the tested range with the result."],
+      "evidence": ["E1"],
+      "notes": "Explain which setup defines the reference condition. Give one example of a comparison outside this scope."
+    }
+  ],
+  "qa": [
+    {"question": "Can this be used for a different reference condition?", "answer": "The example specifies a single condition. A wider comparison would need its own observations.", "pages": [1], "evidence": ["E1"]}
+  ]
+}

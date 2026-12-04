@@ -1,0 +1,22 @@
+{
+  "case_id": "synthetic-pathway-example",
+  "title": "示例受体调节通路",
+  "language": "zh",
+  "legend_labels": {"binding":"物理结合", "activation":"激活", "inhibition":"抑制", "transport":"转运"},
+  "groups": [
+    {"id":"surface", "label":"表面区室", "source":"合成示例第 1 段"},
+    {"id":"interior", "label":"胞内区室", "source":"合成示例第 2 段"}
+  ],
+  "nodes": [
+    {"id":"ligand", "label":"配体 A", "kind":"protein", "group":"surface", "source":"合成示例第 1 段"},
+    {"id":"receptor", "label":"受体 B", "kind":"protein", "group":"surface", "source":"合成示例第 1 段"},
+    {"id":"response", "label":"响应因子 C", "group":"interior", "source":"合成示例第 2 段"},
+    {"id":"brake", "label":"负反馈因子 D", "group":"interior", "source":"合成示例第 3 段"}
+  ],
+  "edges": [
+    {"id":"bind", "source":"ligand", "target":"receptor", "kind":"binding", "evidence":"合成示例第 1 段"},
+    {"id":"stimulate", "source":"receptor", "target":"response", "kind":"activation", "label":"促进响应", "evidence":"合成示例第 2 段"},
+    {"id":"increase", "source":"response", "target":"brake", "kind":"activation", "evidence":"合成示例第 3 段"},
+    {"id":"suppress", "source":"brake", "target":"response", "kind":"inhibition", "label":"负反馈", "evidence":"合成示例第 3 段"}
+  ]
+}

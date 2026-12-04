@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-apparatus-example",
+  "title": "Water circulation with inline monitoring",
+  "nodes": [
+    {"id":"reservoir", "label":"Feed reservoir", "symbol":"reservoir", "ports":[{"id":"supply","side":"right","direction":"out","flow":"fluid"},{"id":"return","side":"top","direction":"in","flow":"fluid"}], "source":"Synthetic apparatus description A"},
+    {"id":"pump", "label":"Circulation pump", "symbol":"pump", "ports":[{"id":"inlet","side":"left","direction":"in","flow":"fluid"},{"id":"outlet","side":"right","direction":"out","flow":"fluid"}], "source":"Synthetic apparatus description A"},
+    {"id":"detector", "label":"Inline detector", "symbol":"detector", "ports":[{"id":"inlet","side":"left","direction":"in","flow":"fluid"},{"id":"return","side":"top","direction":"out","flow":"fluid"},{"id":"readout","side":"right","direction":"out","flow":"data"}], "source":"Synthetic apparatus description B"},
+    {"id":"logger", "label":"Data logger", "symbol":"controller", "ports":[{"id":"input","side":"left","direction":"in","flow":"data"}], "source":"Synthetic apparatus description B"}
+  ],
+  "edges": [
+    {"id":"intake","source":"reservoir","target":"pump","from_port":"supply","to_port":"inlet","kind":"fluid","label":"Feed","evidence":"Synthetic apparatus description A"},
+    {"id":"through","source":"pump","target":"detector","from_port":"outlet","to_port":"inlet","kind":"fluid","label":"Circulation","evidence":"Synthetic apparatus description B"},
+    {"id":"return","source":"detector","target":"reservoir","from_port":"return","to_port":"return","kind":"fluid","label":"Return to reservoir","evidence":"Synthetic apparatus description B"},
+    {"id":"record","source":"detector","target":"logger","from_port":"readout","to_port":"input","kind":"data","label":"Detector readout","evidence":"Synthetic apparatus description B"}
+  ]
+}

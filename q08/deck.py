@@ -1086,6 +1086,16 @@ def crop_pdf(source, page_number, box, output, dpi):
                 "crop_box_pt": box, "image_path": str(output), "dpi": dpi}
 
 
+def render_deck(deck, directory):
+    folder = Path(directory).resolve()
+    folder.mkdir(parents=True, exist_ok=True)
+    pdf = folder / (Path(deck).stem + ".pdf")
+    compile_pdf(deck, pdf)
+    audit = audit_pdf(deck, pdf, folder)
+    return {"pdf": str(pdf), "audit": str(folder / "preview.audit.json"),
+            "pages": len(audit["pages"]), "status": audit["status"]}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -1099,6 +1109,7 @@ def main(argv=None):
     create.add_argument("plan")
     create.add_argument("output")
     create.add_argument("--template")
+    create.add_argument("--preview-dir", help="render and audit real PDF/PNG just after building")
     patch = commands.add_parser("patch", help="perform narrowly scoped edit on verifiable text spans")
     patch.add_argument("input")
     patch.add_argument("edits")
@@ -1129,6 +1140,8 @@ def main(argv=None):
         if report["status"] == "partial":
             print(json.dumps(report["failed_slides"], ensure_ascii=False), file=sys.stderr)
             return 2
+        if args.preview_dir:
+            print(json.dumps(render_deck(args.output, args.preview_dir), ensure_ascii=False))
     elif args.command == "patch":
         patch_deck(args.input, args.edits, args.output)
     elif args.command == "paper-index":
@@ -1138,11 +1151,7 @@ def main(argv=None):
     elif args.command == "audit":
         audit_pdf(args.deck, args.pdf, args.directory)
     elif args.command == "render":
-        folder = Path(args.directory).resolve()
-        folder.mkdir(parents=True, exist_ok=True)
-        pdf = folder / (Path(args.deck).stem + ".pdf")
-        compile_pdf(args.deck, pdf)
-        audit_pdf(args.deck, pdf, folder)
+        print(json.dumps(render_deck(args.deck, args.directory), ensure_ascii=False))
     return 0
 
 

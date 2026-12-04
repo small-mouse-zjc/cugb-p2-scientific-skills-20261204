@@ -25,6 +25,7 @@ COLORS = ("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#45705b", "#775822", "#5B
 MARKERS = ("o", "s", "^", "D", "v", "P", "X", "<")
 LINES = ("-", "--", "-.", ":")
 KINDS = {"line", "scatter", "bar", "heatmap", "box"}
+QUALIFIERS = {"=", ">", "<", "≥", "≤", ">=", "<="}
 
 
 def read_source(path, panel):
@@ -90,7 +91,7 @@ def source_records(panel, base, ledger, section):
             raise ValueError("box requires five published quantile/whisker columns")
     else:
         fields["y"] = panel["y"]
-    for key in ("series", "z", "error", "error_low", "error_high", "n"):
+    for key in ("series", "z", "error", "error_low", "error_high", "n", "qualifier"):
         if key in panel:
             fields[key] = panel[key]
     criteria = panel.get("where", {})
@@ -105,9 +106,11 @@ def source_records(panel, base, ledger, section):
         raise ValueError("The source meaning of the uncertainty bars is required")
     if kind in {"box", "heatmap"} and ("error" in fields or "error_low" in fields):
         raise ValueError(f"{kind} does not support overlaying error lengths")
+    if "qualifier" in fields and kind not in {"bar", "scatter"}:
+        raise ValueError("An inequality qualifier requires a bar or scatter panel")
     if kind == "heatmap" and ("z" not in fields or not panel.get("zlabel") or "series" in fields):
         raise ValueError("Heatmap requires z and zlabel, with no series")
-    numeric = set(fields) - {"series", "x", "n"}
+    numeric = set(fields) - {"series", "x", "n", "qualifier"}
     if kind == "heatmap":
         numeric.remove("y")
     if kind in {"line", "scatter"} and panel.get("x_mode", "numeric") == "numeric":
@@ -134,6 +137,10 @@ def source_records(panel, base, ledger, section):
             continue
         actual = {key: number(value, fields[key], locator) if key in numeric else str(value).strip()
                   for key, value in raw.items()}
+        if actual.get("qualifier", "=") not in QUALIFIERS:
+            raise ValueError(f"row {locator}: invalid equality or inequality operator")
+        if actual.get("qualifier", "=") != "=" and ("error" in actual or "error_low" in actual):
+            raise ValueError(f"row {locator}: a reported bound has no observed error length")
         for key in ("error", "error_low", "error_high"):
             if actual.get(key, 0) < 0:
                 raise ValueError(f"row {locator}: {key} has negative magnitude")
@@ -156,6 +163,28 @@ def ordered_labels(config, observed, field):
     if explicit is not None and (len(explicit) != len(keys) or set(explicit) != set(keys)):
         raise ValueError(f"{field} must list each plotted label exactly once")
     return keys if explicit is None else explicit
+
+
+def draw_bound(ax, x, row, color, span):
+    """Place an open or closed limit marker and point toward admissible values."""
+    qualifier = row["qualifier"].replace(">=", "≥").replace("<=", "≤")
+    value = row["y"]
+    if ax.get_yscale() == "log":
+        tip = value * (1.32 if qualifier in {">", "≥"} else 1 / 1.32)
+    else:
+        tip = value + (1 if qualifier in {">", "≥"} else -1) * span * .14
+    marker = ax.scatter(x, value, s=31, facecolors="white" if qualifier in {">", "<"} else color,
+                        edgecolors=color, linewidths=1.2, zorder=5)
+    marker.set_gid(row["mark"])
+    arrow = ax.annotate("", xy=(x, tip), xytext=(x, value), annotation_clip=False,
+                        arrowprops={"color": color, "arrowstyle": "-|>", "lw": 1.05, "shrinkB": 0},
+                        zorder=4)
+    arrow.set_gid(row["mark"] + "-direction")
+    label = ax.annotate(f"{qualifier}{value:g}", xy=(x, tip), xytext=(6, 0),
+                        textcoords="offset points", va="center", color=color, fontsize="small")
+    label.set_gid(row["mark"] + "-limit")
+    ax.update_datalim([(x, tip)])
+    ax.autoscale_view()
 
 
 def render_panel(ax, panel, rows):
@@ -203,6 +232,8 @@ def render_panel(ax, panel, rows):
     if len(order) > len(COLORS):
         raise ValueError("More than eight series in one panel. Split panels by a sourced grouping.")
     width = .76 / len(order)
+    bound_data = [row["y"] for row in rows if "mark" in row and "qualifier" in row]
+    bound_span = max(bound_data + [0]) - min(bound_data + [0]) or 1
     for index, name in enumerate(order):
         series = groups[name]
         color, marker = COLORS[index], MARKERS[index]
@@ -222,7 +253,11 @@ def render_panel(ax, panel, rows):
                 seen.add(x)
                 x += (index - (len(order) - 1) / 2) * width
             label = name if len(seen) == 1 and kind in {"bar", "box"} else "_nolegend_"
-            if kind == "bar":
+            if row.get("qualifier", "=") != "=":
+                draw_bound(ax, x, row, color, bound_span)
+                if label != "_nolegend_" and name:
+                    ax.plot([], [], marker="o", color=color, linestyle="", label=name)
+            elif kind == "bar":
                 patch = ax.bar(x, row["y"], width * .9, color=color, edgecolor="#263241", linewidth=.45,
                                hatch=("", "//", "..", "xx")[index % 4], label=label)[0]
                 patch.set_gid(row["mark"])

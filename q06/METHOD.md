@@ -7,8 +7,7 @@ From this package directory, run the commands below with your actual paths.
 ```sh
 python deck.py paper-index sources/paper.pdf work/paper-index.json
 python deck.py inspect sources/template.pptx work/template-index.json
-python deck.py build plan.json output/talk.pptx --template sources/template.pptx
-python deck.py render output/talk.pptx output/previews
+python deck.py build plan.json output/talk.pptx --template sources/template.pptx --preview-dir output/previews
 ```
 
 `paper-index` records text, detected caption candidates, physical PDF page number, media dimensions and source hash. Page coordinates are points, with origin at the top left as used by PyMuPDF. For a crop verified on the actual paper page, run `python deck.py crop sources/paper.pdf 3 work/figure.png 80 140 510 398 --dpi 220`. Keep its coordinate record and verify the visual after extraction. A detected caption is a location suggestion and still requires reading the actual page. For encrypted or scanned files use the runtime-approved access or OCR path and record anything unreadable.
@@ -24,6 +23,8 @@ python deck.py render output/talk.pptx output/previews
 - `audience` and `objective` are retained in the output report and inform content decisions before rendering. When adapting a source deck, record `starting_page` and any material `changes` on each destination page. Keep optional or uncertain claims identifiable in `uncertainty`.
 
 `build` yields a runnable `.pptx` and a `.report.json` with the real deck and template hashes, evidence, page mapping, slot records, actual master/layout verification and unresolved slide failures. No candidate fit produces a partial report even if other usable pages exist. The most useful corrections are shortening text while preserving its conditions, reserving larger slots for evidence and moving details into notes. Re-run to restore the fixed count before marking complete.
+
+Use `--preview-dir` to render the built deck and save the PDF, per-page PNGs and preview audit in one call. When the PPTX already exists, run `python deck.py render output/talk.pptx output/previews`.
 
 ## Existing presentations
 

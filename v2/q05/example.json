@@ -1,12 +1,23 @@
 {
   "title": "Synthetic evidence chain",
+  "subtitle": "Four beats, one claim: the question, the method, the measured shift, the bounded conclusion",
+  "layout": "quad",
+  "stages": [
+    {"label": "Question"},
+    {"label": "Method"},
+    {"label": "Result"},
+    {"label": "Conclusion"}
+  ],
   "nodes": [
-    {"id": "input", "label": "Prepared sample", "group": "Input", "source": "Synthetic demonstration, step 1"},
-    {"id": "assay", "label": "Instrument assay", "group": "Method", "source": "Synthetic demonstration, step 2"},
-    {"id": "signal", "label": "Measured signal", "group": "Result", "source": "Synthetic demonstration, step 3"}
+    {"id": "question", "label": "Does the treatment raise the yield?", "group": "Question", "stage": "Question", "source": "Synthetic demonstration, step 1"},
+    {"id": "design", "label": "Paired runs, fixed load", "group": "Method", "stage": "Method", "subtitle": "n = 12 pairs", "source": "Synthetic demonstration, step 2"},
+    {"id": "signal", "label": "Yield shifts 62 to 78 percent", "group": "Result", "stage": "Result", "subtitle": "reported mean", "source": "Synthetic demonstration, step 3"},
+    {"id": "claim", "label": "Shift holds at this load only", "group": "Conclusion", "stage": "Conclusion", "shape": "diamond", "source": "Synthetic demonstration, step 4"}
   ],
   "edges": [
-    {"from": "input", "to": "assay", "kind": "sequence", "source": "Synthetic demonstration, steps 1-2"},
-    {"from": "assay", "to": "signal", "kind": "sequence", "source": "Synthetic demonstration, steps 2-3"}
+    {"from": "question", "to": "design", "kind": "sequence", "source": "Synthetic demonstration, steps 1-2"},
+    {"from": "design", "to": "signal", "kind": "flow", "flow": "62 to 78 percent", "source": "Synthetic demonstration, step 3"},
+    {"from": "signal", "to": "claim", "kind": "dependency", "source": "Synthetic demonstration, step 4"},
+    {"from": "claim", "to": "design", "kind": "feedback", "label": "next load", "source": "Synthetic demonstration, scope note"}
   ]
 }

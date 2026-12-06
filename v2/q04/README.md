@@ -7,3 +7,10 @@ Run `python figure.py model.json output-dir` using Python 3.10+ and Matplotlib 3
 The script does not decide scientific facts, resolve contradictory evidence, or certify page-specific output contracts. Read the supplied case first, inspect source figures, and write `result.json` using its actual keys. Use an SVG/native editor for a requested localized edit of an existing artwork. Distinguish a missing source from an ambiguous interpretation and a failed export.
 
 `example.json` is a synthetic interface example, not a benchmark answer. Invoke `python figure.py example.json demo` to test the installation.
+
+## Layout engines
+
+`layout` picks the arrangement without changing the model: `layered` (single left-right or top-down route, optional `stages` bands), `quad` (four panels, one per stage — the natural shape of a graphical abstract) and `lanes` (one horizontal lane per `group`, nodes ordered by dependency rank — the natural shape of a coupled apparatus or multi-stream process). The same graph re-renders in any of the three, so a readability problem is a layout choice, not a rewrite.
+
+`preview/` holds the rendered output of `example.json` (`figure.png`, `figure.pdf`, `figure.svg`, plus its model, audit and manifest). It is the checked artifact, not a mock-up: `python figure.py --check preview` re-verifies every hash, and re-rendering `preview/figure-model.json` reproduces the same drawing.
+

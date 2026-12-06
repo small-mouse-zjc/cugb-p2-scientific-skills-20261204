@@ -1,12 +1,21 @@
 {
-  "title": "Synthetic evidence chain",
+  "title": "Synthetic apparatus route",
+  "subtitle": "Two coupled streams: the liquid train and the gas train meet once, at the reactor",
+  "layout": "lanes",
   "nodes": [
-    {"id": "input", "label": "Prepared sample", "group": "Input", "source": "Synthetic demonstration, step 1"},
-    {"id": "assay", "label": "Instrument assay", "group": "Method", "source": "Synthetic demonstration, step 2"},
-    {"id": "signal", "label": "Measured signal", "group": "Result", "source": "Synthetic demonstration, step 3"}
+    {"id": "feed", "label": "Feed drum", "group": "Liquid train", "shape": "square", "subtitle": "20 L, 25 C", "source": "Synthetic demonstration, step 1"},
+    {"id": "pump", "label": "Metering pump", "group": "Liquid train", "shape": "square", "subtitle": "5 mL/min", "source": "Synthetic demonstration, step 2"},
+    {"id": "reactor", "label": "Packed reactor", "group": "Liquid train", "shape": "square", "subtitle": "80 C, 1 bar", "source": "Synthetic demonstration, step 4"},
+    {"id": "gas", "label": "Gas manifold", "group": "Gas train", "shape": "square", "subtitle": "12 V control", "source": "Synthetic demonstration, step 3"},
+    {"id": "trap", "label": "Cold trap", "group": "Gas train", "shape": "square", "subtitle": "-20 C", "source": "Synthetic demonstration, step 5"},
+    {"id": "out", "label": "Product vial", "group": "Gas train", "shape": "pill", "source": "Synthetic demonstration, step 6"}
   ],
   "edges": [
-    {"from": "input", "to": "assay", "kind": "sequence", "source": "Synthetic demonstration, steps 1-2"},
-    {"from": "assay", "to": "signal", "kind": "sequence", "source": "Synthetic demonstration, steps 2-3"}
+    {"from": "feed", "to": "pump", "kind": "flow", "flow": "gravity", "source": "Synthetic demonstration, steps 1-2"},
+    {"from": "pump", "to": "reactor", "kind": "flow", "flow": "5 mL/min", "source": "Synthetic demonstration, step 2"},
+    {"from": "gas", "to": "reactor", "kind": "flow", "flow": "12 V", "source": "Synthetic demonstration, step 3"},
+    {"from": "reactor", "to": "trap", "kind": "flow", "label": "vapour", "source": "Synthetic demonstration, steps 4-5"},
+    {"from": "trap", "to": "out", "kind": "sequence", "source": "Synthetic demonstration, step 6"},
+    {"from": "out", "to": "feed", "kind": "feedback", "label": "recycle", "source": "Synthetic demonstration, scope note"}
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "nodes": 4,
+  "edges": 4,
+  "stages": 4,
+  "layout": "quad",
+  "orientation": "lr",
+  "positions": {
+    "question": [
+      1.905,
+      5.1175
+    ],
+    "design": [
+      7.245,
+      5.1175
+    ],
+    "signal": [
+      1.905,
+      2.0725000000000007
+    ],
+    "claim": [
+      7.245,
+      2.0725000000000007
+    ]
+  },
+  "legend": "1. sequence; 2. flow [62 to 78 percent]; 3. dependency; 4. feedback (next load)",
+  "artifacts": {
+    "figure.svg": "f125d9a2b43c98b4bbbb1a6d1961d841f542d203cb85328db8218fec5906b2ba",
+    "figure.pdf": "c6b6f662f3d510cfb8a35e82a9a5731e65aa121d196a23f336cf98e5dec661e7",
+    "figure.png": "d6e4097c47d981536ae2ac4e50b9ffd062d1d9732159e8756aa44ca38270b822"
+  },
+  "model_sha256": "52611523bf9ae1a10e1a9b8884e625186d40af85af16ce2620348d18738c3dc2",
+  "generated_at": "2026-12-06T15:33:56+00:00",
+  "source_locators": {
+    "question": "Synthetic demonstration, step 1",
+    "design": "Synthetic demonstration, step 2",
+    "signal": "Synthetic demonstration, step 3",
+    "claim": "Synthetic demonstration, step 4"
+  },
+  "edge_sources": [
+    {
+      "n": 1,
+      "kind": "sequence",
+      "source": "Synthetic demonstration, steps 1-2"
+    },
+    {
+      "n": 2,
+      "kind": "flow",
+      "source": "Synthetic demonstration, step 3"
+    },
+    {
+      "n": 3,
+      "kind": "dependency",
+      "source": "Synthetic demonstration, step 4"
+    },
+    {
+      "n": 4,
+      "kind": "feedback",
+      "source": "Synthetic demonstration, scope note"
+    }
+  ]
+}

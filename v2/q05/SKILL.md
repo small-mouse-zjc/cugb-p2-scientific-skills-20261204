@@ -30,6 +30,7 @@ Map the paper's story onto the model deliberately:
 | `edges[].kind` | `sequence` for reading order, `activation`/`inhibition` only for demonstrated mechanisms, `flow` for material or signal movement |
 | `edges[].flow` / `label` | measured magnitude, condition or direction — never an invented number |
 | `orientation` | `lr` for a left-to-right story, `tb` for a top-down funnel |
+| `layout` | `quad` puts each of the four beats in its own quadrant panel — the default for a graphical abstract, since every reader enters at the top left; `layered` keeps one continuous route; `lanes` groups by panel only when the abstract reports parallel experiments |
 
 If the task supplies an editable starting abstract, revise that source in place and preserve unrequested elements rather than redrawing from scratch.
 

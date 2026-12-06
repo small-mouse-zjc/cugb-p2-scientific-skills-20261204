@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "figure.svg": {
+      "sha256": "f125d9a2b43c98b4bbbb1a6d1961d841f542d203cb85328db8218fec5906b2ba",
+      "bytes": 12048
+    },
+    "figure.pdf": {
+      "sha256": "c6b6f662f3d510cfb8a35e82a9a5731e65aa121d196a23f336cf98e5dec661e7",
+      "bytes": 29055
+    },
+    "figure.png": {
+      "sha256": "d6e4097c47d981536ae2ac4e50b9ffd062d1d9732159e8756aa44ca38270b822",
+      "bytes": 205125
+    }
+  },
+  "audit": "figure-audit.json",
+  "model": "figure-model.json",
+  "layout": "quad",
+  "editable_text": true
+}

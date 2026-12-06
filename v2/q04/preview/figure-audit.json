@@ -1,0 +1,81 @@
+{
+  "nodes": 6,
+  "edges": 6,
+  "stages": 0,
+  "layout": "lanes",
+  "orientation": "lr",
+  "positions": {
+    "gas": [
+      2.79,
+      3.2600000000000002
+    ],
+    "trap": [
+      5.92,
+      3.2600000000000002
+    ],
+    "out": [
+      9.05,
+      3.2600000000000002
+    ],
+    "feed": [
+      2.79,
+      1.6000000000000005
+    ],
+    "pump": [
+      5.92,
+      1.6000000000000005
+    ],
+    "reactor": [
+      9.05,
+      1.6000000000000005
+    ]
+  },
+  "legend": "1. flow [gravity]; 2. flow [5 mL/min]; 3. flow [12 V]; 4. flow (vapour); 5. sequence; 6. feedback (recycle)",
+  "artifacts": {
+    "figure.svg": "72228f14994a7f30a1e50d5af20909c45b4878dfa8778a0196afbcee18e934b9",
+    "figure.pdf": "0c0099ea997cffe36139c1fb736a80b4f4a1c0bc28a94b67bb02de9c28769041",
+    "figure.png": "09fd1d69d32a1f987aac23fa9c855ccc089ffb849780622d799a5f918e7bcab4"
+  },
+  "model_sha256": "53dcddcca8dc0f3b73df23084b62b5ea3e28c32a661c8a5a03d95bcb9f5582e0",
+  "generated_at": "2026-12-06T15:33:53+00:00",
+  "source_locators": {
+    "feed": "Synthetic demonstration, step 1",
+    "pump": "Synthetic demonstration, step 2",
+    "reactor": "Synthetic demonstration, step 4",
+    "gas": "Synthetic demonstration, step 3",
+    "trap": "Synthetic demonstration, step 5",
+    "out": "Synthetic demonstration, step 6"
+  },
+  "edge_sources": [
+    {
+      "n": 1,
+      "kind": "flow",
+      "source": "Synthetic demonstration, steps 1-2"
+    },
+    {
+      "n": 2,
+      "kind": "flow",
+      "source": "Synthetic demonstration, step 2"
+    },
+    {
+      "n": 3,
+      "kind": "flow",
+      "source": "Synthetic demonstration, step 3"
+    },
+    {
+      "n": 4,
+      "kind": "flow",
+      "source": "Synthetic demonstration, steps 4-5"
+    },
+    {
+      "n": 5,
+      "kind": "sequence",
+      "source": "Synthetic demonstration, step 6"
+    },
+    {
+      "n": 6,
+      "kind": "feedback",
+      "source": "Synthetic demonstration, scope note"
+    }
+  ]
+}

@@ -30,6 +30,7 @@ Use the model fields the case actually needs instead of flattening everything in
 | `edges[].flow` | reported rate/amount shown on the arrow (`5 mL/min`, `12 V`) |
 | `edges[].label` | condition or branch name (`pass`, `if T > 80 °C`) |
 | `orientation` | `lr` for process routes, `tb` for top-down hierarchies |
+| `layout` | `lanes` puts one horizontal lane per `group` — the default for apparatus and multi-stream process flows; `layered` keeps a single left-right route; `quad` gives four stage panels when the figure is a graphical abstract |
 
 Branches, loops and feedback are supported: cyclic subgraphs are collapsed into one layer so the drawing still terminates, and a returned edge is drawn as a dashed feedback arrow. For genuine apparatus geometry with ports and fittings, build the component as an editable vector and connect only source-supported ports — then keep the model beside it so the geometry change is auditable.
 

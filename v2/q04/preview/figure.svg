@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="705.852pt" height="342.1584pt" viewBox="0 0 705.852 342.1584" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-06T23:33:52.418461</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 342.1584 
+L 705.852 342.1584 
+L 705.852 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 36.54 169.416 
+L 669.312 169.416 
+L 669.312 88.4736 
+L 36.54 88.4736 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #fbfcfc; stroke: #cfd8db; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 36.54 261.4464 
+L 669.312 261.4464 
+L 669.312 180.504 
+L 36.54 180.504 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #eef1f6; stroke: #cfd8db; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #3a484f" x="43.236" y="131.877417" transform="rotate(-0 43.236 131.877417)">Gas train</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #3a484f" x="43.236" y="223.907817" transform="rotate(-0 43.236 223.907817)">Liquid train</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 296.952919 220.9752 
+Q 317.214231 220.9752 335.798491 220.9752 
+" clip-path="url(#pdc8183c173)" style="fill: none; stroke: #1f6f8b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 330.198491 218.1752 
+L 335.798491 220.9752 
+L 330.198491 223.7752 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #1f6f8b; stroke: #1f6f8b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 471.606919 220.9752 
+Q 491.868231 220.9752 510.452491 220.9752 
+" clip-path="url(#pdc8183c173)" style="fill: none; stroke: #1f6f8b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 504.852491 218.1752 
+L 510.452491 220.9752 
+L 504.852491 223.7752 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #1f6f8b; stroke: #1f6f8b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 296.675951 129.808323 
+Q 394.539777 198.663221 510.503637 220.391405 
+" clip-path="url(#pdc8183c173)" style="fill: none; stroke: #1f6f8b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 505.515087 216.607972 
+L 510.503637 220.391405 
+L 504.483761 222.112185 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #1f6f8b; stroke: #1f6f8b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 512.717557 219.78803 
+Q 482.032569 179.613393 470.82997 132.039131 
+" clip-path="url(#pdc8183c173)" style="fill: none; stroke: #1f6f8b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 469.388072 138.131826 
+L 470.82997 132.039131 
+L 474.838987 136.848266 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #1f6f8b; stroke: #1f6f8b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 471.606919 128.9448 
+Q 491.868231 128.9448 510.452491 128.9448 
+" clip-path="url(#pdc8183c173)" style="fill: none; stroke: #586971; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 504.852491 126.1448 
+L 510.452491 128.9448 
+L 504.852491 131.7448 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #586971; stroke: #586971; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 512.406049 129.808323 
+Q 414.542223 198.663221 298.578363 220.391405 
+" clip-path="url(#pdc8183c173)" style="fill: none; stroke: #8a4b8f; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 304.598239 222.112185 
+L 298.578363 220.391405 
+L 303.566913 216.607972 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #8a4b8f; stroke: #8a4b8f; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 162.09 155.0016 
+L 297.684 155.0016 
+L 297.684 102.888 
+L 162.09 102.888 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #f1f1e8; stroke: #7d8b91; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 336.744 155.0016 
+L 472.338 155.0016 
+L 472.338 102.888 
+L 336.744 102.888 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #f1f1e8; stroke: #7d8b91; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 533.718 155.0016 
+L 624.672 155.0016 
+Q 646.992 155.0016 646.992 132.8256 
+L 646.992 125.064 
+Q 646.992 102.888 624.672 102.888 
+L 533.718 102.888 
+Q 511.398 102.888 511.398 125.064 
+L 511.398 132.8256 
+Q 511.398 155.0016 533.718 155.0016 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #f1f1e8; stroke: #7d8b91; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 162.09 247.032 
+L 297.684 247.032 
+L 297.684 194.9184 
+L 162.09 194.9184 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #f6ecec; stroke: #7d8b91; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 336.744 247.032 
+L 472.338 247.032 
+L 472.338 194.9184 
+L 336.744 194.9184 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #f6ecec; stroke: #7d8b91; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 511.398 247.032 
+L 646.992 247.032 
+L 646.992 194.9184 
+L 511.398 194.9184 
+z
+" clip-path="url(#pdc8183c173)" style="fill: #f6ecec; stroke: #7d8b91; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 17.5px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #263238" x="37.656" y="28.394205" transform="rotate(-0 37.656 28.394205)">Synthetic apparatus route</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.5px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #55636b" x="37.656" y="48.212523" transform="rotate(-0 37.656 48.212523)">Two coupled streams: the liquid train and the gas train meet once, at the reactor</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.6px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #525c61" x="37.656" y="306.128901" transform="rotate(-0 37.656 306.128901)">1. flow [gravity]; 2. flow [5 mL/min]; 3. flow [12 V]; 4. flow (vapour); 5. sequence; 6. feedback (recycle)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei'; text-anchor: start; fill: #6b777d" x="37.656" y="321.5042" transform="rotate(-0 37.656 321.5042)">Panels group one stage or one stream; diamonds mark decisions; numbered arrows are the relations listed above.</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #263238" x="229.887" y="126.752362" transform="rotate(-0 229.887 126.752362)">Gas manifold</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #4f5b62" x="229.887" y="142.267175" transform="rotate(-0 229.887 142.267175)">12 V control</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #263238" x="404.541" y="126.752362" transform="rotate(-0 404.541 126.752362)">Cold trap</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #4f5b62" x="404.541" y="142.267175" transform="rotate(-0 404.541 142.267175)">-20 C</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #263238" x="579.195" y="132.296362" transform="rotate(-0 579.195 132.296362)">Product vial</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #263238" x="229.887" y="218.782762" transform="rotate(-0 229.887 218.782762)">Feed drum</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #4f5b62" x="229.887" y="234.297575" transform="rotate(-0 229.887 234.297575)">20 L, 25 C</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #263238" x="404.541" y="218.77702" transform="rotate(-0 404.541 218.77702)">Metering pump</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #4f5b62" x="404.541" y="234.297575" transform="rotate(-0 404.541 234.297575)">5 mL/min</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #263238" x="579.195" y="218.782762" transform="rotate(-0 579.195 218.782762)">Packed reactor</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #4f5b62" x="579.195" y="234.297575" transform="rotate(-0 579.195 234.297575)">80 C, 1 bar</text>
+   </g>
+   <g id="text_18">
+    <g id="patch_16">
+     <path d="M 297.129895 213.9088 
+L 335.557145 213.9088 
+Q 337.361145 213.9088 337.361145 212.1048 
+L 337.361145 203.360429 
+Q 337.361145 201.556429 335.557145 201.556429 
+L 297.129895 201.556429 
+Q 295.325895 201.556429 295.325895 203.360429 
+L 295.325895 212.1048 
+Q 295.325895 213.9088 297.129895 213.9088 
+z
+" style="fill: #ffffff; opacity: 0.96; stroke: #1f6f8b; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #1f6f8b" x="316.34352" y="210.018925" transform="rotate(-0 316.34352 210.018925)">1 · gravity</text>
+   </g>
+   <g id="text_19">
+    <g id="patch_17">
+     <path d="M 466.405208 213.9088 
+L 515.589833 213.9088 
+Q 517.393833 213.9088 517.393833 212.1048 
+L 517.393833 203.368277 
+Q 517.393833 201.564277 515.589833 201.564277 
+L 466.405208 201.564277 
+Q 464.601208 201.564277 464.601208 203.368277 
+L 464.601208 212.1048 
+Q 464.601208 213.9088 466.405208 213.9088 
+z
+" style="fill: #ffffff; opacity: 0.96; stroke: #1f6f8b; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #1f6f8b" x="490.99752" y="210.026773" transform="rotate(-0 490.99752 210.026773)">2 · 5 mL/min</text>
+   </g>
+   <g id="text_20">
+    <g id="patch_18">
+     <path d="M 385.564784 164.212384 
+L 414.790096 164.212384 
+Q 416.594096 164.212384 416.594096 162.408384 
+L 416.594096 153.671861 
+Q 416.594096 151.867861 414.790096 151.867861 
+L 385.564784 151.867861 
+Q 383.760784 151.867861 383.760784 153.671861 
+L 383.760784 162.408384 
+Q 383.760784 164.212384 385.564784 164.212384 
+z
+" style="fill: #ffffff; opacity: 0.96; stroke: #1f6f8b; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #1f6f8b" x="400.17744" y="160.330357" transform="rotate(-0 400.17744 160.330357)">3 · 12 V</text>
+   </g>
+   <g id="text_21">
+    <g id="patch_19">
+     <path d="M 473.264121 167.8936 
+L 512.212839 167.8936 
+Q 514.016839 167.8936 514.016839 166.0896 
+L 514.016839 157.353077 
+Q 514.016839 155.549077 512.212839 155.549077 
+L 473.264121 155.549077 
+Q 471.460121 155.549077 471.460121 157.353077 
+L 471.460121 166.0896 
+Q 471.460121 167.8936 473.264121 167.8936 
+z
+" style="fill: #ffffff; opacity: 0.96; stroke: #1f6f8b; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #1f6f8b" x="492.73848" y="164.011573" transform="rotate(-0 492.73848 164.011573)">4 · vapour</text>
+   </g>
+   <g id="text_22">
+    <g id="patch_20">
+     <path d="M 488.593254 121.8784 
+L 493.401786 121.8784 
+Q 495.205786 121.8784 495.205786 120.0744 
+L 495.205786 111.337877 
+Q 495.205786 109.533877 493.401786 109.533877 
+L 488.593254 109.533877 
+Q 486.789254 109.533877 486.789254 111.337877 
+L 486.789254 120.0744 
+Q 486.789254 121.8784 488.593254 121.8784 
+z
+" style="fill: #ffffff; opacity: 0.96; stroke: #586971; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #586971" x="490.99752" y="117.996373" transform="rotate(-0 490.99752 117.996373)">5</text>
+   </g>
+   <g id="text_23">
+    <g id="patch_21">
+     <path d="M 389.575623 164.212384 
+L 428.233498 164.212384 
+Q 430.037498 164.212384 430.037498 162.408384 
+L 430.037498 153.664013 
+Q 430.037498 151.860013 428.233498 151.860013 
+L 389.575623 151.860013 
+Q 387.771623 151.860013 387.771623 153.664013 
+L 387.771623 162.408384 
+Q 387.771623 164.212384 389.575623 164.212384 
+z
+" style="fill: #ffffff; opacity: 0.96; stroke: #8a4b8f; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'Microsoft YaHei'; text-anchor: middle; fill: #8a4b8f" x="408.90456" y="160.322509" transform="rotate(-0 408.90456 160.322509)">6 · recycle</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdc8183c173">
+   <rect x="8.64" y="8.64" width="688.572" height="324.8784"/>
+  </clipPath>
+ </defs>
+</svg>

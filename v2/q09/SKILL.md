@@ -12,3 +12,14 @@ Read `/input/task.md`, `/input/case.json`, `environment/resources.yaml`, the act
 5. Render once with `slides.py render /app/output/refitted.pptx /app/output/previews`; inspect every page. Check template style, full-deck consistency, reading order, legibility, figure integrity, citations, notes, footer and numbering. Check the PDF page count and editable objects against the starting file. Correct a demonstrated issue, then rerender. Renderer failure leaves the editable deck intact; report a partial result with its actual error instead of claiming a preview exists.
 
 Write `/app/output/result.json` with the exact `case_id` and every original `output_contract` field: actual PPTX/PDF/PNG paths, source/page and style mapping, hashes, change record, verified checks, status and unresolved issues. Code checks establish file structure and provenance, not scientific correctness or visual quality. Use the available runtime tools instead of installing large software during a timed case. The bundled example is synthetic; no prepared formal answers are included.
+
+
+## Structural self-check (required before publishing)
+
+Run the deck audit on the built file and do not report completion while it fails:
+
+```
+python /skills/weekly-skill/deckcheck.py /app/output/<deck>.pptx /app/output
+```
+
+It reads the real PPTX rather than the preview and reports what a preview hides: shapes running outside the canvas, type below 8 pt, pictures stretched away from their native aspect ratio, missing title slots and missing page numbers, together with master and layout counts. It writes `deck-audit.json` and exits non-zero on a hard defect — fix the deck and rerun instead of shipping a deck that fails it. A pass proves structure and provenance only; the numbers, captions and claims still need a read against the source paper.

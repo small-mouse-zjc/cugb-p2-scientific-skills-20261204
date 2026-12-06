@@ -1,0 +1,12 @@
+{
+  "title": "Synthetic evidence chain",
+  "nodes": [
+    {"id": "input", "label": "Prepared sample", "group": "Input", "source": "Synthetic demonstration, step 1"},
+    {"id": "assay", "label": "Instrument assay", "group": "Method", "source": "Synthetic demonstration, step 2"},
+    {"id": "signal", "label": "Measured signal", "group": "Result", "source": "Synthetic demonstration, step 3"}
+  ],
+  "edges": [
+    {"from": "input", "to": "assay", "kind": "sequence", "source": "Synthetic demonstration, steps 1-2"},
+    {"from": "assay", "to": "signal", "kind": "sequence", "source": "Synthetic demonstration, steps 2-3"}
+  ]
+}

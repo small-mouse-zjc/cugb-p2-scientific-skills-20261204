@@ -1,0 +1,12 @@
+{
+  "source": "example.csv",
+  "source_locator": "Synthetic demonstration rows 2-5",
+  "kind": "line",
+  "x": "Time_min",
+  "y": "Signal",
+  "group": "Group",
+  "error": "SE",
+  "error_meaning": "Synthetic standard error",
+  "x_label": "Time (min)",
+  "y_label": "Signal (a.u.)"
+}

@@ -1,14 +1,14 @@
 {
   "title": "Synthetic pathway interface example",
-  "nodes": [
-    {"id":"receptor","label":"Receptor protein","entity_type":"protein","compartment":"Membrane","source":"Synthetic example, panel A"},
-    {"id":"kinase","label":"Kinase complex","entity_type":"complex","compartment":"Cytoplasm","source":"Synthetic example, panel B"},
-    {"id":"target","label":"Transcription factor","entity_type":"protein","compartment":"Nucleus","source":"Synthetic example, panel C"},
-    {"id":"response","label":"Measured response","entity_type":"phenotype","compartment":"Outcome","source":"Synthetic example, panel D"}
+  "entities": [
+    {"id":"receptor","label":"Receptor protein","type":"protein","compartment":"Membrane","evidence":"Synthetic example, panel A"},
+    {"id":"kinase","label":"Kinase complex","type":"complex","compartment":"Cytoplasm","evidence":"Synthetic example, panel B"},
+    {"id":"target","label":"Transcription factor","type":"protein","compartment":"Nucleus","evidence":"Synthetic example, panel C"},
+    {"id":"response","label":"Measured response","type":"phenotype","compartment":"Outcome","evidence":"Synthetic example, panel D"}
   ],
-  "edges": [
-    {"id":"e1","from":"receptor","to":"kinase","kind":"activation","source":"Synthetic example, panel B"},
-    {"id":"e2","from":"kinase","to":"target","kind":"modification","label":"illustrative modification","source":"Synthetic example, panel C"},
-    {"id":"e3","from":"target","to":"response","kind":"association","source":"Synthetic example, panel D"}
+  "relations": [
+    {"id":"r1","source":"receptor","target":"kinase","kind":"activation","evidence":"Synthetic example, panel B"},
+    {"id":"r2","source":"kinase","target":"target","kind":"modification","label":"illustrative modification","evidence":"Synthetic example, panel C"},
+    {"id":"r3","source":"target","target":"response","kind":"association","directed":false,"evidence":"Synthetic example, panel D"}
   ]
 }

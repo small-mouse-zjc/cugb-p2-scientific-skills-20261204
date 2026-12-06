@@ -152,9 +152,44 @@ def make_notes(page):
     return '\n'.join(p for p in parts if p)
 
 
+def validate_talk(plan):
+    """Check presentation constraints before touching a template or output file."""
+    pages = plan.get('slides')
+    if not isinstance(pages, list) or not pages:
+        raise ValueError('slides must be a nonempty list')
+    if plan.get('required_slides') is not None and len(pages) != plan['required_slides']:
+        raise ValueError('Slide count does not match required_slides.')
+    if not plan.get('audience') or not plan.get('goal'):
+        raise ValueError('State the audience and report goal.')
+    if not isinstance(plan.get('duration_seconds'), int) or plan['duration_seconds'] <= 0:
+        raise ValueError('duration_seconds must be a positive integer.')
+    total = 0
+    for number, page in enumerate(pages, 1):
+        if not page.get('title') or not page.get('role'):
+            raise ValueError(f'Page {number}: title and narrative role are required.')
+        if not isinstance(page.get('seconds'), int) or page['seconds'] <= 0:
+            raise ValueError(f'Page {number}: seconds must be positive.')
+        if not page.get('notes') or not page.get('transition'):
+            raise ValueError(f'Page {number}: spoken notes and transition are required.')
+        if page.get('role') not in {'cover', 'agenda', 'question', 'background'} and not page.get('evidence'):
+            raise ValueError(f'Page {number}: source locator is required.')
+        if page.get('visual') and page['visual'].get('type') in {'bar', 'line', 'table'} and not page.get('evidence'):
+            raise ValueError(f'Page {number}: data visual needs a source locator.')
+        total += page['seconds']
+    if total != plan['duration_seconds']:
+        raise ValueError(f'Page seconds sum to {total}, expected {plan["duration_seconds"]}.')
+    for item in plan.get('qa', []):
+        if not item.get('question') or not item.get('answer') or not item.get('pages'):
+            raise ValueError('Each Q&A item needs a question, answer and page references.')
+        if any(not isinstance(p, int) or p < 1 or p > len(pages) for p in item['pages']):
+            raise ValueError('Q&A refers to a nonexistent slide.')
+    return {'slides': len(pages), 'speaking_seconds': total, 'qa_items': len(plan.get('qa', []))}
+
+
 def build(plan_file, target, template=None):
     plan_file = Path(plan_file)
     plan = json.loads(plan_file.read_text(encoding='utf-8'))
+    checks = validate_talk(plan)
     pages = plan['slides']
     if plan.get('required_slides') and len(pages) != plan['required_slides']:
         raise ValueError('Slide count does not match required_slides.')
@@ -165,7 +200,8 @@ def build(plan_file, target, template=None):
         deck.slide_width = Inches(13.333)
         deck.slide_height = Inches(7.5)
     W, H = deck.slide_width / 914400, deck.slide_height / 914400
-    report = {'plan_sha256': digest(plan_file), 'template_sha256': digest(template) if template else None, 'pages': []}
+    report = {'plan_sha256': digest(plan_file), 'template_sha256': digest(template) if template else None,
+              'plan_checks': checks, 'pages': []}
     for number, page in enumerate(pages, 1):
         slide = deck.slides.add_slide(choose_layout(deck, page))
         title = find_placeholder(slide, 'title')
@@ -192,8 +228,7 @@ def build(plan_file, target, template=None):
             if visual.get('caption'):
                 cap = slide.shapes.add_textbox(Inches(canvas[0]), Inches(canvas[1] + canvas[3] + 0.04), Inches(canvas[2]), Inches(0.35))
                 write_text(cap, visual['caption'], 10)
-        if page.get('notes') or page.get('evidence'):
-            slide.notes_slide.notes_text_frame.text = make_notes(page)
+        slide.notes_slide.notes_text_frame.text = make_notes(page)
         report['pages'].append({'page': number, 'role': page.get('role'), 'title': page['title'],
                                 'layout': slide.slide_layout.name, 'evidence': page.get('evidence', []),
                                 'seconds': page.get('seconds'), 'visual_type': visual.get('type') if visual else None})
@@ -287,7 +322,7 @@ def render(presentation, destination):
 def main():
     parser = argparse.ArgumentParser()
     modes = parser.add_subparsers(dest='mode', required=True)
-    for name in ('inspect', 'build', 'revise', 'render'):
+    for name in ('inspect', 'build', 'revise', 'render', 'validate'):
         cmd = modes.add_parser(name)
         cmd.add_argument('source')
         cmd.add_argument('target')
@@ -298,6 +333,10 @@ def main():
     args = parser.parse_args()
     if args.mode == 'inspect':
         inspect(args.source, args.target)
+    elif args.mode == 'validate':
+        report = validate_talk(json.loads(Path(args.source).read_text(encoding='utf-8')))
+        Path(args.target).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+        print(json.dumps(report))
     elif args.mode == 'build':
         build(args.source, args.target, args.template)
     elif args.mode == 'revise':

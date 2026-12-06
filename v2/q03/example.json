@@ -1,12 +1,14 @@
 {
-  "title": "Synthetic evidence chain",
+  "title": "Synthetic pathway interface example",
   "nodes": [
-    {"id": "input", "label": "Prepared sample", "group": "Input", "source": "Synthetic demonstration, step 1"},
-    {"id": "assay", "label": "Instrument assay", "group": "Method", "source": "Synthetic demonstration, step 2"},
-    {"id": "signal", "label": "Measured signal", "group": "Result", "source": "Synthetic demonstration, step 3"}
+    {"id":"receptor","label":"Receptor protein","entity_type":"protein","compartment":"Membrane","source":"Synthetic example, panel A"},
+    {"id":"kinase","label":"Kinase complex","entity_type":"complex","compartment":"Cytoplasm","source":"Synthetic example, panel B"},
+    {"id":"target","label":"Transcription factor","entity_type":"protein","compartment":"Nucleus","source":"Synthetic example, panel C"},
+    {"id":"response","label":"Measured response","entity_type":"phenotype","compartment":"Outcome","source":"Synthetic example, panel D"}
   ],
   "edges": [
-    {"from": "input", "to": "assay", "kind": "sequence", "source": "Synthetic demonstration, steps 1-2"},
-    {"from": "assay", "to": "signal", "kind": "sequence", "source": "Synthetic demonstration, steps 2-3"}
+    {"id":"e1","from":"receptor","to":"kinase","kind":"activation","source":"Synthetic example, panel B"},
+    {"id":"e2","from":"kinase","to":"target","kind":"modification","label":"illustrative modification","source":"Synthetic example, panel C"},
+    {"id":"e3","from":"target","to":"response","kind":"association","source":"Synthetic example, panel D"}
   ]
 }

@@ -12,5 +12,5 @@ The script does not decide scientific facts, resolve contradictory evidence, or 
 
 `layout` picks the arrangement without changing the model: `layered` (single left-right or top-down route, optional `stages` bands), `quad` (four panels, one per stage — the natural shape of a graphical abstract) and `lanes` (one horizontal lane per `group`, nodes ordered by dependency rank — the natural shape of a coupled apparatus or multi-stream process). The same graph re-renders in any of the three, so a readability problem is a layout choice, not a rewrite.
 
-`preview/` holds the rendered output of `example.json` (`figure.png`, `figure.pdf`, `figure.svg`, plus its model, audit and manifest). It is the checked artifact, not a mock-up: `python figure.py --check preview` re-verifies every hash, and re-rendering `preview/figure-model.json` reproduces the same drawing.
+`../_previews/q04` holds the rendered output of `example.json` (`figure.png`, `figure.pdf`, `figure.svg`, plus its model, audit and manifest), kept outside this directory because only skill resources may ship in the delivered folder. It is the checked artifact, not a mock-up: `python figure.py --check ../_previews/q04` re-verifies every hash, and re-rendering `../_previews/q04/figure-model.json` reproduces the same drawing.
 
